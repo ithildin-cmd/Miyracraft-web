@@ -283,6 +283,7 @@ button, input, textarea, select {
     cursor: pointer;
     border-radius: 14px;
     padding: 15px 24px;
+    margin-bottom: 10px;
     font-weight: 900;
     font-size: 13px;
     transition: .25s;
@@ -552,7 +553,13 @@ button, input, textarea, select {
     margin-bottom: 25px;
 }
 
-.store-grid {
+.rank-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.cos-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 22px;
@@ -628,6 +635,26 @@ button, input, textarea, select {
     white-space: nowrap;
 }
 
+.user-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #fffafd;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    color: var(--ink);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.user-input:focus {
+    border-color: var(--blue-dark);
+}
+
+.user-input.input-error {
+    border-color: var(--pink-dark);
+    box-shadow: 0 0 10px rgba(239, 131, 178, .3);
+}
 /* APPLICATION */
 
 .application-layout {
@@ -1173,6 +1200,8 @@ footer {
                 };
             </script>
 
+            <input class="user-input" id="mc-user" type="text" id="usernameInput" placeholder="Enter your Minecraft username*" onchange="event.preventDefault(); updateUsername();">
+
             <div class="store-category">
                 <div class="eyebrow">MEMBERSHIP</div>
 
@@ -1183,14 +1212,14 @@ footer {
                     what supporting the server means.
                 </p>
 
-                <div class="store-grid">
+                <div class="rank-grid">
 
                     <div class="store-card">
                         <div class="store-icon">🌸</div>
 
-                        <h3 id="r1">Rank One</h3>
+                        <h3 id="r1">Supporter</h3>
 
-                        <div class="price" id="r1-price">$5.00</div>
+                        <div class="price" id="r1-price">Monthly - $4.99 <br>Lifetime - $19.99</div>
 
                         <p id="r1-desc">
                             Text here describing the perks and benefits
@@ -1201,7 +1230,13 @@ footer {
                            href="#"
                            onclick="event.preventDefault(); buyPackage(ranks.SupporterM.id);"
                            target="_blank" rel="noopener">
-                            Purchase Rank →
+                            Purchase Rank (Monthly)→
+                        </a>
+                        <a class="btn btn-pink"
+                           href="#"
+                           onclick="event.preventDefault(); buyPackage(ranks.SupporterL.id);"
+                           target="_blank" rel="noopener">
+                            Purchase Rank (Lifetime)→
                         </a>
                     </div>
 
@@ -1210,9 +1245,9 @@ footer {
 
                         <div class="store-icon">🩵</div>
 
-                        <h3>Rank Two</h3>
+                        <h3>VIP</h3>
 
-                        <div class="price">$10.00</div>
+                        <div class="price">Monthly - $9.99 <br>Lifetime - $39.99</div>
 
                         <p>
                             Text here describing the perks and benefits
@@ -1223,16 +1258,22 @@ footer {
                            href="#"
                            onclick="event.preventDefault(); buyPackage(ranks.VIPM.id);"
                            target="_blank" rel="noopener">
-                            Purchase Rank →
+                            Purchase Rank (Monthly)→
+                        </a>
+                        <a class="btn btn-pink"
+                           href="#"
+                           onclick="event.preventDefault(); buyPackage(ranks.VIPL.id);"
+                           target="_blank" rel="noopener">
+                            Purchase Rank (Lifetime)→
                         </a>
                     </div>
 
                     <div class="store-card">
                         <div class="store-icon">👑</div>
 
-                        <h3>Rank Three</h3>
+                        <h3>VVIP</h3>
 
-                        <div class="price">$20.00</div>
+                        <div class="price">Monthly - $14.99 <br>Lifetime - $59.99</div>
 
                         <p>
                             Text here describing the perks and benefits
@@ -1243,16 +1284,22 @@ footer {
                            href="#"
                            onclick="event.preventDefault(); buyPackage(ranks.VVIPM.id);"
                            target="_blank" rel="noopener">
-                            Purchase Rank →
+                            Purchase Rank (Monthly)→
+                        </a>
+                        <a class="btn btn-pink"
+                           href="#"
+                           onclick="event.preventDefault(); buyPackage(ranks.VVIPL.id);"
+                           target="_blank" rel="noopener">
+                            Purchase Rank (Lifetime)→
                         </a>
                     </div>
 
                     <div class="store-card">
                         <div class="store-icon">👑</div>
 
-                        <h3>Rank Three</h3>
+                        <h3>UWUIP</h3>
 
-                        <div class="price">$20.00</div>
+                        <div class="price">Monthly - $24.99 <br>Lifetime - $99.99</div>
 
                         <p>
                             Text here describing the perks and benefits
@@ -1260,9 +1307,16 @@ footer {
                         </p>
 
                         <a class="btn btn-pink"
-                           href="YOUR_RANK_THREE_CHECKOUT_URL"
+                           href="#"
+                           onclick="event.preventDefault(); buyPackage(ranks.UWUIPM.id);"
                            target="_blank" rel="noopener">
-                            Purchase Rank →
+                            Purchase Rank (Monthly)→
+                        </a>
+                        <a class="btn btn-pink"
+                           href="#"
+                           onclick="event.preventDefault(); buyPackage(ranks.UWUIPL.id);"
+                           target="_blank" rel="noopener">
+                            Purchase Rank (Lifetime)→
                         </a>
                     </div>
 
@@ -1282,7 +1336,7 @@ footer {
                     not to offer cosmetics.
                 </p>
 
-                <div class="store-grid">
+                <div class="cos-grid">
 
                     <div class="store-card">
                         <div class="store-icon">✨</div>
@@ -1352,9 +1406,13 @@ footer {
                     const TEBEX_PUBLIC_KEY = "15j0r-a81c532d127643adc9efe3f3b2bfe31b1b406089";
 
                     async function buyPackage(packageId) {
-                        const username = prompt("Enter your Minecraft username:");
+                        const userInput = document.getElementById("mc-user");
+                        const username = userInput.value;
                         if (!username || !username.trim()) {
                             alert("Username is required to proceed with the purchase.");
+                            userInput.focus();
+                            userInput.scrollIntoView({ behavior: "smooth" , block: "center" });
+                            userInput.classList.add("input-error");
                             return;
                         }
 
@@ -1396,6 +1454,13 @@ footer {
                         }
 
 
+                    }
+
+                    updateUsername = () => {
+                        const userInput = document.getElementById("mc-user");
+                        if (userInput.classList.contains("input-error") && userInput.value.trim()) {
+                            userInput.classList.remove("input-error");
+                        }
                     }
                 </script>
 
