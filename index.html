@@ -105,6 +105,101 @@ button, input, textarea, select {
     letter-spacing: -.7px;
 }
 
+/* 3D Minecraft cherry-leaves-inspired block */
+.logo-cube-wrap {
+    width: 78px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    flex: 0 0 78px;
+    perspective: 420px;
+    margin: -10px 0;
+}
+
+.minecraft-cube {
+    --cube-size: 48px;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(-25deg) rotateY(-35deg);
+    filter: drop-shadow(7px 10px 5px rgba(120, 139, 169, .22));
+    transition: transform .35s ease;
+}
+
+.logo:hover .minecraft-cube {
+    transform: rotateX(-30deg) rotateY(-48deg) translateY(-3px);
+}
+
+.cube-face {
+    position: absolute;
+    width: var(--cube-size);
+    height: var(--cube-size);
+    border: 1px solid rgba(255, 255, 255, .48);
+    box-sizing: border-box;
+    image-rendering: pixelated;
+}
+
+/* Front: pink cherry leaves with light-blue foliage */
+.cube-front {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background-color: #f6a9cb;
+    background-image:
+        linear-gradient(#8bd9ef 0 0), linear-gradient(#a7e8f5 0 0),
+        linear-gradient(#72c8e4 0 0), linear-gradient(#b8eff7 0 0),
+        linear-gradient(#8bd9ef 0 0), linear-gradient(#72c8e4 0 0),
+        linear-gradient(#e879ad 0 0), linear-gradient(#d96c9e 0 0),
+        linear-gradient(#ffd0e2 0 0), linear-gradient(#e987b5 0 0),
+        linear-gradient(#a7e8f5 0 0), linear-gradient(#8bd9ef 0 0),
+        linear-gradient(90deg, rgba(255,255,255,.10) 50%, transparent 50%);
+    background-size:
+        8px 8px, 6px 6px, 7px 7px, 5px 5px,
+        6px 6px, 8px 8px, 7px 7px, 5px 5px,
+        6px 6px, 8px 8px, 7px 7px, 5px 5px, 4px 4px;
+    background-position:
+        4px 5px, 23px 3px, 34px 17px, 12px 27px,
+        2px 37px, 27px 38px, 14px 10px, 37px 5px,
+        22px 22px, 3px 18px, 39px 32px, 17px 40px, 0 0;
+    background-repeat:
+        no-repeat, no-repeat, no-repeat, no-repeat,
+        no-repeat, no-repeat, no-repeat, no-repeat,
+        no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+    transform: translateZ(calc(var(--cube-size) / 2));
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.12);
+}
+
+/* Logo image on the front face */
+.cube-front img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+    object-fit: contain;
+}
+
+/* Top face */
+.cube-top {
+    background-color: #ffc4dc;
+    background-image:
+        linear-gradient(#8bd9ef 0 0), linear-gradient(#a7e8f5 0 0),
+        linear-gradient(#72c8e4 0 0), linear-gradient(#e879ad 0 0),
+        linear-gradient(#ffd9e8 0 0), linear-gradient(#8bd9ef 0 0),
+        linear-gradient(90deg, rgba(255,255,255,.12) 50%, transparent 50%);
+    background-size:
+        8px 8px, 6px 6px, 7px 7px, 7px 7px,
+        6px 6px, 5px 5px, 4px 4px;
+    background-position:
+        5px 5px, 25px 3px, 34px 18px, 15px 14px,
+        22px 29px, 3px 34px, 0 0;
+    background-repeat:
+        no-repeat, no-repeat, no-repeat,
+        no-repeat, no-repeat, no-repeat, repeat;
+    transform: rotateX(90deg) translateZ(calc(var(--cube-size) / 2));
+}
+
+/* Right face */
 .cube-right {
     background-color: #dc82b0;
     background-image:
@@ -123,7 +218,6 @@ button, input, textarea, select {
         no-repeat, no-repeat, no-repeat, repeat;
     transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2));
 }
-
 
 .logo-icon {
     width: 42px;
