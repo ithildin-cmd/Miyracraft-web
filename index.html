@@ -105,6 +105,26 @@ button, input, textarea, select {
     letter-spacing: -.7px;
 }
 
+.cube-right {
+    background-color: #dc82b0;
+    background-image:
+        linear-gradient(#69bad9 0 0), linear-gradient(#8bd9ef 0 0),
+        linear-gradient(#a7e8f5 0 0), linear-gradient(#bd5f91 0 0),
+        linear-gradient(#f5a6ca 0 0), linear-gradient(#72c8e4 0 0),
+        linear-gradient(90deg, rgba(70,55,100,.10) 50%, transparent 50%);
+    background-size:
+        7px 7px, 6px 6px, 8px 8px, 7px 7px,
+        5px 5px, 6px 6px, 4px 4px;
+    background-position:
+        4px 6px, 23px 2px, 34px 17px, 14px 13px,
+        27px 31px, 3px 36px, 0 0;
+    background-repeat:
+        no-repeat, no-repeat, no-repeat,
+        no-repeat, no-repeat, no-repeat, repeat;
+    transform: rotateY(90deg) translateZ(calc(var(--cube-size) / 2));
+}
+
+
 .logo-icon {
     width: 42px;
     height: 42px;
