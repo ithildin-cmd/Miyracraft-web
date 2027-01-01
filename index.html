@@ -339,6 +339,30 @@ button, input, textarea, select {
     place-items: center;
 }
 
+.pose {
+    width: 310px;
+    height: 370px;
+    border-radius: 48% 48% 40% 40%;
+    background: linear-gradient(145deg, #ffcce1, #b6e5fa);
+    display: grid;
+    place-items: center;
+    font-size: 115px;
+    transform: rotate(4deg);
+    box-shadow: 20px 25px 0 #fce6f0, var(--shadow);
+    position: relative;
+}
+
+.pose::before {
+    content: "SERVER ARTWORK";
+    position: absolute;
+    bottom: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
 /* MINECRAFT HOME PAGE IMAGE */
 
 .art-main {
@@ -968,6 +992,11 @@ footer {
         letter-spacing: -2px;
     }
 
+     .pose {
+        width: 240px;
+        height: 290px;
+    }
+
     .art-main {
         width: min(100%, 340px);
         height: 290px;
@@ -1098,7 +1127,7 @@ footer {
                     ♡ Welcome In!
                 </div>
 
-                <div class="art-main">
+                <div class="pose">
                     <img
                         src="miyramirage-pose.png"
                         alt="miyra_pose"
