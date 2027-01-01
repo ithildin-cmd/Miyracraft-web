@@ -339,28 +339,62 @@ button, input, textarea, select {
     place-items: center;
 }
 
+/* MINECRAFT HOME PAGE IMAGE */
+
 .art-main {
-    width: 310px;
+    width: min(100%, 430px);
     height: 370px;
-    border-radius: 48% 48% 40% 40%;
-    background: linear-gradient(145deg, #ffcce1, #b6e5fa);
-    display: grid;
-    place-items: center;
-    font-size: 115px;
-    transform: rotate(4deg);
-    box-shadow: 20px 25px 0 #fce6f0, var(--shadow);
     position: relative;
+    overflow: hidden;
+
+    /* Minecraft-style rectangular frame */
+    border-radius: 8px;
+    border: 6px solid #ffffff;
+
+    background: #b6e5fa;
+
+    /* Blocky layered shadow */
+    box-shadow:
+        8px 8px 0 #f5b5d2,
+        14px 14px 0 #d9effb,
+        0 18px 40px rgba(120, 139, 169, .2);
+
+    transform: none;
+    display: block;
 }
 
-.art-main::before {
-    content: "SERVER ARTWORK";
+/* Actual home page image */
+
+.home-page-photo-1 {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center center;
+
+    border-radius: 2px;
+
+    /* Slight pixel-art effect */
+    image-rendering: auto;
+}
+
+/* Minecraft-style decorative edge */
+
+.art-main::after {
+    content: "";
     position: absolute;
-    bottom: 32px;
-    font-family: 'DM Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: #ffffff;
-    font-weight: 500;
+    inset: 0;
+
+    border: 3px solid rgba(255, 255, 255, .25);
+
+    pointer-events: none;
+}
+
+/* Remove old artwork label */
+
+.art-main::before {
+    display: none;
 }
 
 .floating-note {
@@ -935,8 +969,9 @@ footer {
     }
 
     .art-main {
-        width: 240px;
+        width: min(100%, 340px);
         height: 290px;
+        margin: auto;
     }
 
     .news-grid,
