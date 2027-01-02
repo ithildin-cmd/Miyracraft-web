@@ -857,14 +857,25 @@ button, input, textarea, select {
 }
 
 .credit-avatar {
-    width: 72px;
-    height: 72px;
-    margin: auto auto 13px;
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 18px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #ffdce9, #d9f2ff);
-    display: grid;
-    place-items: center;
-    font-size: 29px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    font-size: 35px;
+}
+
+.credit-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
 }
 
 .credit-card h4 {
@@ -2069,8 +2080,8 @@ footer {
                 <div class="credits-grid">
 
                     <div class="credit-card">
-                        <div class="credit-avatar">👑</div>
-                        <h4>Person Name</h4>
+                        <div class="credit-avatar"> <img src="miyrapfp-web.png" alt="MiyraMirage"</div>
+                        <h4>MiyraMirage</h4>
                         <p>Owner</p>
                     </div>
 
