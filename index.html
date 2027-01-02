@@ -3011,9 +3011,8 @@ if (applicationForm) {
 
         submitButton.disabled = true;
         submitButton.textContent = "Submitting Application...";
-
         message.textContent = "Sending your application...";
-        
+
         try {
 
             await fetch(GOOGLE_SHEETS_URL, {
@@ -3026,7 +3025,7 @@ if (applicationForm) {
             });
 
             message.textContent =
-                "Your application has been sent! Thank you for applying to MiyraCraft.";
+                "Your application has been submitted! Thank you for applying to MiyraCraft.";
 
             applicationForm.reset();
 
@@ -3035,7 +3034,7 @@ if (applicationForm) {
             console.error("Application submission error:", error);
 
             message.textContent =
-                "Something went wrong while sending your application. Please try again.";
+                "Something went wrong. Please try again.";
 
         } finally {
 
