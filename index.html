@@ -825,7 +825,9 @@ button, input, textarea, select {
     margin-top: 15px;
 }
 
-/* CREDITS */
+/* ==========================================
+   CREDITS PAGE
+========================================== */
 
 .credits-category {
     margin-bottom: 55px;
@@ -839,7 +841,7 @@ button, input, textarea, select {
 
 .credits-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 17px;
 }
 
@@ -867,7 +869,6 @@ button, input, textarea, select {
     justify-content: center;
     background: rgba(255, 255, 255, 0.08);
     border: 2px solid rgba(255, 255, 255, 0.2);
-    font-size: 35px;
 }
 
 .credit-avatar img {
@@ -886,6 +887,20 @@ button, input, textarea, select {
 .credit-card p {
     color: var(--muted);
     font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .credits-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .credits-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* ==========================================
@@ -2081,7 +2096,7 @@ footer {
                 <div class="credits-grid">
 
                     <div class="credit-card">
-                        <div class="credit-avatar"> <img src="miyrapfp-web.png" alt="MiyraMirage"</div>
+                        <div class="credit-avatar"> <img src="miyrapfp-web.png" alt="MiyraMirage"></div>
                         <h4>MiyraMirage</h4>
                         <p>Owner</p>
                     </div>
