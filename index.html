@@ -2980,28 +2980,73 @@ displayStreamers();
 
 
 /* ==========================================
-   APPLICATION FORM PLACEHOLDER
+   MIYRACRAFT APPLICATION FORM
+   GOOGLE SHEETS CONNECTION
 ========================================== */
 
-// This is only a front-end demonstration.
-// Connect this form to backend or form provider
-// before accepting real applications.
+const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbx-BIOVJUq7xk4s4cAehwAwlSVe3Uts2SKASxcyGrDV2vSgcrWOfk7bfJ_DegjoyFr9cg/exec";
 
-document.getElementById('applicationForm')
-    .addEventListener('submit', function(event) {
+const applicationForm = document.getElementById("applicationForm");
+
+if (applicationForm) {
+
+    applicationForm.addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
-        const message = document.getElementById('formMessage');
+        const message = document.getElementById("formMessage");
+        const submitButton = applicationForm.querySelector('button[type="submit"]');
 
-        message.textContent =
-            "The application form is ready, but it still needs to be connected to a submission service.";
+        const formData = new FormData(applicationForm);
 
-        // Add form submission integration here.
-        // Example: Formspree, a custom backend, or another
-        // application management service.
+        const application = {
+            creatorName: formData.get("creatorName"),
+            email: formData.get("email"),
+            persona: formData.get("persona"),
+            platform: formData.get("platform"),
+            links: formData.get("links"),
+            reason: formData.get("reason"),
+            extra: formData.get("extra")
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting Application...";
+
+        message.textContent = "Sending your application...";
+        
+        try {
+
+            await fetch(GOOGLE_SHEETS_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(application)
+            });
+
+            message.textContent =
+                "Your application has been sent! Thank you for applying to MiyraCraft.";
+
+            applicationForm.reset();
+
+        } catch (error) {
+
+            console.error("Application submission error:", error);
+
+            message.textContent =
+                "Something went wrong while sending your application. Please try again.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Application ✦";
+
+        }
 
     });
+
+}
 
 </script>
 
