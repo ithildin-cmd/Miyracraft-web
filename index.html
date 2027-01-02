@@ -877,6 +877,281 @@ button, input, textarea, select {
     font-size: 11px;
 }
 
+/* ==========================================
+   HELP / FAQ PAGE
+========================================== */
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.faq-item {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(120, 139, 169, .06);
+    transition: .25s;
+}
+
+.faq-item:hover {
+    border-color: var(--pink);
+    box-shadow: var(--shadow);
+}
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding: 21px 55px 21px 23px;
+    font-weight: 900;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    font-size: 20px;
+    transition: .2s;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+    background: var(--blue-light);
+    color: var(--blue-dark);
+}
+
+.faq-answer {
+    padding: 0 23px 22px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.faq-answer ul {
+    padding-left: 22px;
+    margin-top: 10px;
+}
+
+.faq-answer li {
+    margin-bottom: 5px;
+}
+
+.faq-link {
+    color: var(--blue-dark);
+    font-weight: 900;
+}
+
+.faq-link:hover {
+    color: var(--pink-dark);
+}
+
+.faq-contact {
+    text-align: center;
+    margin-top: 70px;
+    padding: 55px 25px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #ffe5f0, #e2f5ff);
+}
+
+.faq-contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+.faq-contact p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 auto 23px;
+    max-width: 480px;
+}
+
+
+/* ==========================================
+   STREAMER PAGE
+========================================== */
+
+.streamer-card {
+    width: 100%;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    color: var(--ink);
+}
+
+.streamer-card:focus-visible {
+    outline: 3px solid var(--blue-dark);
+    outline-offset: 4px;
+}
+
+.streamer-card .credit-avatar {
+    overflow: hidden;
+    position: relative;
+}
+
+.streamer-card .credit-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.streamer-card .streamer-joined {
+    display: block;
+    margin-top: 9px;
+    color: var(--blue-dark);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.streamer-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 25px;
+    border-radius: 20px;
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+
+/* ==========================================
+   STREAMER PROFILE POPUP
+========================================== */
+
+.streamer-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(43, 55, 75, .65);
+    backdrop-filter: blur(8px);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+.streamer-modal {
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 38px;
+    text-align: center;
+    box-shadow: 0 25px 80px rgba(40, 50, 70, .25);
+    animation: pageIn .25s ease;
+}
+
+.streamer-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    border: 0;
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.streamer-modal-avatar {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 5px auto 20px;
+    display: block;
+    border: 5px solid white;
+    box-shadow: 0 0 0 3px var(--pink-light);
+}
+
+.streamer-modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.streamer-modal-joined {
+    color: var(--blue-dark);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+}
+
+.streamer-modal-bio {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+    white-space: pre-wrap;
+}
+
+.streamer-socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.streamer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 17px;
+    border-radius: 12px;
+    background: var(--blue-light);
+    color: #539ec7;
+    font-size: 12px;
+    font-weight: 900;
+    transition: .2s;
+}
+
+.streamer-socials a:hover {
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    transform: translateY(-3px);
+}
+
+@media(max-width: 650px) {
+    .streamer-modal {
+        padding: 35px 22px 25px;
+    }
+
+    .faq-item summary {
+        padding: 18px 50px 18px 18px;
+    }
+
+    .faq-answer {
+        padding: 0 18px 20px;
+    }
+}
+    
 /* FOOTER */
 
 footer {
@@ -1091,6 +1366,8 @@ footer {
         <a href="#news">News</a>
         <a href="#store" class="store-link">Store ✧</a>
         <a href="#apply">Applications</a>
+        <a href="#streamers">Streamers</a>
+        <a href="#help">Help / FAQ</a>
         <a href="#credits">Credits</a>
     </div>
 
@@ -1878,6 +2155,314 @@ footer {
 
 </section>
 
+<!-- ================= HELP / FAQ PAGE ================= -->
+
+<section class="page" id="help">
+
+    <div class="page-header">
+        <div class="container">
+            <div class="eyebrow">NEED A LITTLE HELP?</div>
+
+            <h1 class="section-title">
+                Help & <span class="gradient-text">Frequently Asked Questions.</span>
+            </h1>
+
+            <p class="section-description">
+                Have a question about MiyraCraft? You might find your
+                answer here! If not, come say hello in our Discord.
+            </p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+
+            <!-- GENERAL QUESTIONS -->
+
+            <div class="credits-category">
+                <div class="eyebrow">THE BASICS</div>
+                <h3>General Server Questions</h3>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary>What is MiyraCraft?</summary>
+                        <div class="faq-answer">
+                            MiyraCraft is a Minecraft community built
+                            around bringing players, streamers, and
+                            their communities together. We offer a
+                            variety of game modes, including mini-games,
+                            Survival, and Skyblock, with more planned
+                            for the future.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Who can join the server?</summary>
+                        <div class="faq-answer">
+                            Everyone is welcome! Although MiyraCraft
+                            was designed with streamers and their
+                            communities in mind, you do not need to
+                            be a content creator to play.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What is the Minecraft server address?</summary>
+                        <div class="faq-answer">
+                            You can find our server address on the
+                            homepage. Copy it and add it to your
+                            Minecraft multiplayer server list.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What Minecraft version does the server use?</summary>
+                        <div class="faq-answer">
+                            The website currently lists Minecraft
+                            version 26.3. Please check the homepage
+                            for the latest version information.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What game modes are available?</summary>
+                        <div class="faq-answer">
+                            MiyraCraft features Survival, Skyblock,
+                            and a selection of mini-games. We also
+                            have plans to introduce more experiences
+                            as the server grows.
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+
+            <!-- JOINING -->
+
+            <div class="credits-category">
+                <div class="eyebrow">BECOME PART OF THE COMMUNITY</div>
+                <h3>Joining & Community</h3>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary>Do I need to be a streamer to play?</summary>
+                        <div class="faq-answer">
+                            Not at all! Anyone is welcome to join and
+                            enjoy the server. Streamer partnerships
+                            are an additional part of our community,
+                            not a requirement for playing.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How do I join the Discord?</summary>
+                        <div class="faq-answer">
+                            You can join our community through the
+                            Discord link in the website footer.
+                            We recommend joining so you can keep up
+                            with announcements, events, and updates.
+                            <br><br>
+                            <a href="https://discord.gg/SyqjrhmnXZ"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="faq-link">
+                                Join the MiyraCraft Discord →
+                            </a>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Where can I find server news and updates?</summary>
+                        <div class="faq-answer">
+                            Visit our News page for announcements,
+                            development updates, events, and other
+                            information about the server.
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+
+            <!-- STREAMERS -->
+
+            <div class="credits-category">
+                <div class="eyebrow">CONTENT CREATORS</div>
+                <h3>Streamer Partnerships</h3>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary>How do I become a partnered streamer?</summary>
+                        <div class="faq-answer">
+                            You can apply through our Applications
+                            page. Complete the application with your
+                            creator information, streaming platform,
+                            social links, and why you would like to
+                            join MiyraCraft.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Are there requirements to become a partner?</summary>
+                        <div class="faq-answer">
+                            Our current requirements are:
+                            <ul>
+                                <li>Be over 18 years old.</li>
+                                <li>Actively stream or create content.</li>
+                                <li>Respect the server rules.</li>
+                            </ul>
+                            Applications are reviewed by the
+                            MiyraCraft team.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What do partnered streamers receive?</summary>
+                        <div class="faq-answer">
+                            Current partnership benefits include:
+                            <ul>
+                                <li>A Streamer role in the server and Discord.</li>
+                                <li>Access to the server's Live channel.</li>
+                                <li>Ranks to give away to their community.</li>
+                                <li>A custom cosmetic item.</li>
+                                <li>Opportunities to plan server events.</li>
+                                <li>A presence at spawn, such as an NPC or named axolotl.</li>
+                                <li>Early access and behind-the-scenes previews of future content.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Do partnered streamers have to promote the server?</summary>
+                        <div class="faq-answer">
+                            Partnered streamers are expected to promote
+                            the server on Twitter/X and Discord and
+                            stream on the server at least once.
+                            Continued play and additional promotion
+                            are appreciated, but are not required.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Where can I see the partnered streamers?</summary>
+                        <div class="faq-answer">
+                            Visit our Streamers page to meet the
+                            creators who are partnered with MiyraCraft.
+                            You can view their profiles, bios, and
+                            social media links there.
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+
+            <!-- STORE -->
+
+            <div class="credits-category">
+                <div class="eyebrow">SUPPORT THE SERVER</div>
+                <h3>Store & Purchases</h3>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary>Where can I purchase server ranks?</summary>
+                        <div class="faq-answer">
+                            Visit the Store page to browse our
+                            available ranks and purchases.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Why do I need to enter my Minecraft username?</summary>
+                        <div class="faq-answer">
+                            Your Minecraft username is required
+                            during checkout so your purchase can
+                            be associated with the correct player.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Who should I contact about a purchase problem?</summary>
+                        <div class="faq-answer">
+                            If you have an issue with a purchase,
+                            please contact the MiyraCraft team
+                            through our Discord so we can help.
+                        </div>
+                    </details>
+
+                </div>
+            </div>
+
+            <!-- STILL NEED HELP -->
+
+            <div class="faq-contact">
+                <div class="eyebrow">STILL HAVE QUESTIONS?</div>
+
+                <h2>
+                    We're happy to <span class="gradient-text">help!</span>
+                </h2>
+
+                <p>
+                    If you couldn't find the answer you were looking
+                    for, come talk to us in Discord.
+                </p>
+
+                <a href="https://discord.gg/SyqjrhmnXZ"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn btn-pink">
+                    Join our Discord →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</section>
+
+<!-- ================= STREAMERS PAGE ================= -->
+
+<section class="page" id="streamers">
+
+    <div class="page-header">
+        <div class="container">
+            <div class="eyebrow">OUR CREATOR COMMUNITY</div>
+
+            <h1 class="section-title">
+                Meet the <span class="gradient-text">Streamers.</span>
+            </h1>
+
+            <p class="section-description">
+                Meet the amazing content creators who are partnered
+                with MiyraCraft. Check out their channels, learn
+                about them, and show them some support!
+            </p>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="container">
+
+            <div class="credits-category">
+                <div class="eyebrow">OUR PARTNERS</div>
+                <h3>MiyraCraft Partnered Streamers</h3>
+
+                <p class="section-description" style="margin-bottom:30px">
+                    Click on a creator to view their profile,
+                    biography, and social media links.
+                </p>
+
+                <div class="credits-grid" id="streamerGrid"></div>
+
+            </div>
+
+        </div>
+    </section>
+
+</section>
+
 </main>
 
 
@@ -1905,6 +2490,8 @@ footer {
                 <a href="#news">News</a>
                 <a href="#store">Store</a>
                 <a href="#apply">Applications</a>
+                <a href="#streamers">Streamers</a>
+                <a href="#help">Help / FAQ</a>
                 <a href="#credits">Credits</a>
             </div>
         </div>
@@ -1938,7 +2525,7 @@ footer {
 function showPage() {
     let page = window.location.hash.replace('#', '') || 'home';
 
-    const validPages = ['home', 'news', 'store', 'apply', 'credits'];
+    const validPages = ['home', 'news', 'store', 'apply', 'credits', 'streamers', 'help'];
 
     if (!validPages.includes(page)) {
         page = 'home';
@@ -2172,6 +2759,230 @@ function openNews(index) {
 }
 
 displayNews();
+
+
+/* ==========================================
+   STREAMER PARTNERS
+   ADD NEW STREAMERS HERE
+========================================== */
+
+const streamers = [
+
+    /*
+    Example streamer entry:
+
+    {
+        name: "Streamer Name",
+        pfp: "streamers/streamer-name.png",
+        joined: "January 2027",
+        bio: "Write a biography about this streamer here.",
+        socials: [
+            { name: "Twitch", url: "https://twitch.tv/USERNAME" },
+            { name: "YouTube", url: "https://youtube.com/@USERNAME" },
+            { name: "TikTok", url: "https://tiktok.com/@USERNAME" },
+            { name: "Twitter / X", url: "https://x.com/USERNAME" }
+        ]
+    }
+
+    */
+
+];
+
+
+/* ==========================================
+   DISPLAY STREAMER CARDS
+========================================== */
+
+function escapeStreamerHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[character]);
+}
+
+function validSocialURL(value) {
+    try {
+        const url = new URL(value);
+
+        if (url.protocol === "https:" || url.protocol === "http:") {
+            return url.href;
+        }
+    } catch (error) {}
+
+    return "";
+}
+
+function displayStreamers() {
+
+    const grid = document.getElementById("streamerGrid");
+
+    if (!grid) return;
+
+    if (streamers.length === 0) {
+        grid.innerHTML = `
+            <div class="streamer-empty">
+                <div style="font-size:35px;margin-bottom:12px">✦</div>
+                <strong>Our streamer family is growing!</strong>
+                <p>Partnered streamer profiles will appear here soon.</p>
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = streamers.map((streamer, index) => {
+
+        const name = escapeStreamerHTML(streamer.name);
+        const joined = escapeStreamerHTML(streamer.joined);
+        const pfp = escapeStreamerHTML(streamer.pfp);
+
+        return `
+            <button type="button"
+                class="credit-card streamer-card"
+                onclick="openStreamer(${index})"
+                aria-label="View ${name}'s streamer profile">
+
+                <div class="credit-avatar">
+                    <img src="${pfp}"
+                         alt="${name}'s profile picture"
+                         loading="lazy"
+                         onerror="this.style.display='none'">
+                </div>
+
+                <h4>${name}</h4>
+
+                <p>Partnered Streamer</p>
+
+                <span class="streamer-joined">
+                    Joined ${joined}
+                </span>
+
+                <span class="read-more" style="display:block;margin-top:12px">
+                    View Profile →
+                </span>
+
+            </button>
+        `;
+
+    }).join("");
+
+}
+
+
+/* ==========================================
+   OPEN STREAMER PROFILE
+========================================== */
+
+function openStreamer(index) {
+
+    const streamer = streamers[index];
+
+    if (!streamer) return;
+
+    // Close any existing profile popup.
+    closeStreamer();
+
+    const name = escapeStreamerHTML(streamer.name);
+    const pfp = escapeStreamerHTML(streamer.pfp);
+    const joined = escapeStreamerHTML(streamer.joined);
+    const bio = escapeStreamerHTML(streamer.bio);
+
+    const socials = (streamer.socials || [])
+        .map(social => {
+            const url = validSocialURL(social.url);
+
+            if (!url) return "";
+
+            return `
+                <a href="${escapeStreamerHTML(url)}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    ${escapeStreamerHTML(social.name)} →
+                </a>
+            `;
+        })
+        .join("");
+
+    const overlay = document.createElement("div");
+
+    overlay.className = "streamer-modal-overlay";
+    overlay.id = "streamerModal";
+
+    overlay.innerHTML = `
+        <div class="streamer-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-label="${name}'s profile">
+
+            <button class="streamer-modal-close"
+                    type="button"
+                    aria-label="Close profile"
+                    onclick="closeStreamer()">
+                ✕
+            </button>
+
+            <img class="streamer-modal-avatar"
+                 src="${pfp}"
+                 alt="${name}'s profile picture"
+                 onerror="this.style.display='none'">
+
+            <div class="eyebrow">MIYRACRAFT PARTNER</div>
+
+            <h2>${name}</h2>
+
+            <div class="streamer-modal-joined">
+                MEMBER SINCE ${joined.toUpperCase()}
+            </div>
+
+            <p class="streamer-modal-bio">${bio}</p>
+
+            <div class="streamer-socials">
+                ${socials || "<p>No social links added yet.</p>"}
+            </div>
+
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    overlay.addEventListener("click", event => {
+        if (event.target === overlay) {
+            closeStreamer();
+        }
+    });
+
+    document.addEventListener("keydown", handleStreamerEscape);
+}
+
+
+/* ==========================================
+   CLOSE STREAMER PROFILE
+========================================== */
+
+function closeStreamer() {
+
+    const modal = document.getElementById("streamerModal");
+
+    if (modal) {
+        modal.remove();
+    }
+
+    document.removeEventListener("keydown", handleStreamerEscape);
+}
+
+function handleStreamerEscape(event) {
+
+    if (event.key === "Escape") {
+        closeStreamer();
+    }
+}
+
+
+/* DISPLAY STREAMERS */
+
+displayStreamers();
 
 
 /* ==========================================
