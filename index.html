@@ -2771,7 +2771,7 @@ const streamers = [
     {
     name: "MiyraMirage",
     pfp: "miyrapfp-web.png",
-    "Owner",
+    label: "Owner",
     bio: "bio here",
     socials: [
         { name: "Twitch", url: "https://www.twitch.tv/miyramirage" },
@@ -2850,7 +2850,7 @@ function displayStreamers() {
                 <p>Partnered Streamer</p>
 
                 <span class="streamer-joined">
-                    Joined ${joined}
+                    ${streamer.label || `Joined ${joined}`}
                 </span>
 
                 <span class="read-more" style="display:block;margin-top:12px">
