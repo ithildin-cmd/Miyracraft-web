@@ -2927,7 +2927,7 @@ function openStreamer(index) {
             <h2>${name}</h2>
 
             <div class="streamer-modal-joined">
-                MEMBER SINCE ${joined.toUpperCase()}
+                ${streamer.label ? streamer.label.toUpperCase() : `MEMBER SINCE ${joined.toUpperCase()}`}
             </div>
 
             <p class="streamer-modal-bio">${bio}</p>
